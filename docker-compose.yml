@@ -1,0 +1,12 @@
+services:
+  pathveda:
+    build: .
+    container_name: pathveda-ai
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/pathveda.db
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-before-deployment}
+    volumes:
+      - ./backend/pathveda.db:/data/pathveda.db
+    restart: unless-stopped
